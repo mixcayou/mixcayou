@@ -5,10 +5,10 @@
   <br />
   <a href="https://cobinar.com"><img src="https://shields.io" alt="Cobinar" /></a>
   <a href="https://cobinar.com"><img src="https://shields.io" alt="Developer Dashboard" /></a>
-  <a href="https://gravatar.com/marcarthursamueldalus"><img src="https://shields.io" alt="Gravatar" /></a>
-  <a href="https://x.com/marcarthurdalus"><img src="https://shields.io" alt="X" /></a>
-  <a href="https://threads.net/marcarthursamueldalus"><img src="https://shields.io" alt="Threads" /></a>
-  <a href="https://gravatar.com/marcarthursamueldalus/contact"><img src="https://shields.io" alt="Contact" /></a>
+  <a href="https://gravatar.com"><img src="https://shields.io" alt="Gravatar" /></a>
+  <a href="https://x.com"><img src="https://shields.io" alt="X" /></a>
+  <a href="https://threads.net"><img src="https://shields.io" alt="Threads" /></a>
+  <a href="https://gravatar.com"><img src="https://shields.io" alt="Contact" /></a>
 </div>
 
 <br />
@@ -23,9 +23,9 @@ I am a Senior Software Engineer and UX Architect based in the United States, foc
 
 | Project | Domain | Description &amp; Technical Scope | Access / Package |
 | :--- | :--- | :--- | :--- |
-| **[Dalus CLI](https://github.com/Cobinar/dalus)** | Edge &amp; Cloud Tooling | Command-line deployment tool for Cobinar Edge Compute, Static Hosting, Object Storage, Document DB, Tunnels, and Vault. | `npm i -g @cobinar/dalus` &bull; [npm](https://www.npmjs.com/package/@cobinar/dalus) |
-| **[Cobinar Auth](https://cobinar.com)** | Identity &amp; SSO | Cross-platform authentication suite for web and mobile. Features device-wide native one-tap account switching across Cobinar apps (iOS end-to-end; Android AccountManager phase 3) and developer OAuth integration. | `npm i @cobinar/auth` &bull; [npm](https://www.npmjs.com/package/@cobinar/auth) |
-| **[.cef (Gilmalesh)](https://github.com/Cobinar/.cef)** | Desktop Systems | Fast, native C++ desktop browser powered by the Chromium Embedded Framework (CEF), engineered for low overhead, modern web standards, and native Cobinar Auth integration. | [Repository](https://github.com/Cobinar/.cef) |
+| **[Dalus CLI](https://github.com)** | Edge &amp; Cloud Tooling | Command-line deployment tool for Cobinar Edge Compute, Static Hosting, Object Storage, Document DB, Tunnels, and Vault. | `npm i -g @cobinar/dalus`<br />[npm](https://npmjs.com) &bull; [Repo](https://github.com) |
+| **[Cobinar Auth](https://cobinar.com)** | Identity &amp; SSO | Cross-platform authentication suite for web and mobile. Features device-wide native one-tap account switching across Cobinar apps (iOS end-to-end; Android AccountManager phase 3) and developer OAuth integration. | `npm i @cobinar/auth`<br />[npm](https://npmjs.com) &bull; [Portal](https://cobinar.com) |
+| **[.cef (Gilmalesh)](https://github.com)** | Desktop Systems | Fast, native C++ desktop browser powered by the Chromium Embedded Framework (CEF), engineered for low overhead, modern web standards, and native Cobinar Auth integration. | [Repository](https://github.com) |
 | **[Cobinar Mail](https://cobinar.com)** | Communication API | Full-stack transactional email API and webmail client built on Cloudflare Workers, Pages, Email Routing, and Firestore. Secretless `X-Client-ID` + `Origin` domain verification with built-in OTP endpoints. | [Console](https://cobinar.com) &bull; [Webmail](https://cobinar.com) |
 
 ---
