@@ -1,17 +1,26 @@
 # Marc-Arthur Samuel Dalus
 
-**Founder · Senior Software Engineer · UX Architect at Cobinar**
+<p align="center">
+  <img src="https://2.gravatar.com/userimage/287411887/d7cbc692f1aea1c9d0a5574a7d99ee1b?size=512" alt="Cobinar" width="180" />
+</p>
+
+<p align="center">
+  <strong>Founder · Senior Software Engineer · UX Architect</strong><br/>
+  <a href="https://cobinar.com">Cobinar</a>
+</p>
 
 I am Marc-Arthur Samuel Dalus, a software engineer and founder focused on building secure, scalable, and developer-oriented technology.
 
-As the founder of **Cobinar**, I work across infrastructure engineering, security-first CDN architecture, identity and authentication systems, native desktop software, and digital product development. My work combines backend architecture, systems programming, interface engineering, and UX architecture, with an emphasis on building reliable technology that remains accessible to developers.
+As the founder of **Cobinar**, I work across infrastructure engineering, security-first CDN architecture, identity and authentication systems, native desktop software, and digital product development.
+
+My work combines backend architecture, systems programming, interface engineering, and UX architecture, with an emphasis on building reliable technology that remains accessible to developers.
 
 My primary focus is developing interconnected software infrastructure and tools that simplify how developers build, deploy, authenticate, communicate, and manage applications.
 
-- **Location:** United States of America
-- **Organization:** [Cobinar](https://cobinar.com)
-- **Position:** Founder, Senior Software Engineer & UX Architect
-- **GitHub:** [@mixcayou](https://github.com/mixcayou)
+**Location:** United States of America  
+**Organization:** [Cobinar](https://cobinar.com)  
+**Position:** Founder, Senior Software Engineer & UX Architect  
+**GitHub:** [@mixcayou](https://github.com/mixcayou)
 
 ---
 
@@ -34,15 +43,23 @@ My work at Cobinar encompasses several engineering areas:
 
 ### 01. Dalus — Cobinar Developer CLI
 
-[GitHub Repository](https://github.com/Cobinar/dalus) · [npm Package](https://www.npmjs.com/package/@cobinar/dalus)
+[GitHub Repository](https://github.com/Cobinar/dalus) · [npm Package](https://www.npmjs.com/package/@cobinar/dalus) · [Website](https://dalus.cobinar.com)
 
-[![npm version](https://img.shields.io/npm/v/@cobinar/dalus?style=flat-square)](https://www.npmjs.com/package/@cobinar/dalus)
+<p align="center">
+  <a href="https://dalus.cobinar.com">
+    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fdalus.cobinar.com?w=640" alt="Dalus developer CLI website" width="640" />
+  </a>
+</p>
 
 **Dalus** is Cobinar's command-line deployment tool, designed as the developer-facing interface to its infrastructure platform.
 
 Inspired by the workflow of Cloudflare Wrangler, Dalus aims to provide developers with a unified CLI for interacting with Cobinar's infrastructure services without leaving their terminal.
 
-Instead of requiring developers to manage individual infrastructure services through disconnected interfaces, Dalus brings deployment and management workflows into a single command-line environment.
+**Installation**
+
+```bash
+npm install -g @cobinar/dalus
+```
 
 **Infrastructure targets**
 
@@ -54,12 +71,6 @@ Instead of requiring developers to manage individual infrastructure services thr
 | Document DB | Interact with document-oriented database services |
 | Tunnels | Establish connectivity between environments |
 | Vault | Access infrastructure secrets and secure storage capabilities |
-
-**Installation**
-
-```bash
-npm install -g @cobinar/dalus
-```
 
 **Project objectives**
 
@@ -79,19 +90,15 @@ npm install -g @cobinar/dalus
 
 [npm Package](https://www.npmjs.com/package/@cobinar/auth)
 
-[![npm version](https://img.shields.io/npm/v/@cobinar/auth?style=flat-square)](https://www.npmjs.com/package/@cobinar/auth)
-
-**Cobinar Auth** is Cobinar's authentication initiative, designed to provide reusable identity and sign-in experiences across applications.
+Cobinar Auth is Cobinar's authentication initiative, designed to provide reusable identity and sign-in experiences across applications.
 
 Its goal is to make authentication more cohesive throughout the Cobinar ecosystem, particularly when users already have an authenticated account on another Cobinar application or device.
-
-Rather than treating every application as an isolated login environment, Cobinar Auth aims to establish a shared account-selection and authentication experience.
 
 #### Mobile Authentication
 
 The mobile SDK focuses on a native account-picker experience similar to Google's native account selection.
 
-The intended interaction is straightforward:
+The intended interaction:
 
 1. A user opens a Cobinar application.
 2. The application requests available Cobinar accounts.
@@ -104,13 +111,11 @@ The intended interaction is straightforward:
 | Platform | Implementation status |
 |---|---|
 | iOS | End-to-end account-selection flow implemented |
-| Android | Graceful placeholder implementation; native AccountManager integration pending |
+| Android | Graceful placeholder; native AccountManager integration pending |
 
 The Android implementation currently returns an empty account list (`no accounts yet`) rather than crashing or presenting a nonfunctional account-selection interface.
 
 Native Android account integration is scheduled for phase 3 of the implementation plan described in `cobinar-accounts-bridge-brief.md`, under section 12.
-
-The objective is to integrate Android's AccountManager authenticator infrastructure for device-wide account availability.
 
 #### Web Authentication
 
@@ -122,8 +127,6 @@ Cobinar's web authentication platform is intended for developers who want to int
 
 The objective is to offer a centralized authentication experience similar in concept to Sign in with Google, rather than limiting integration to a basic email-and-password login form.
 
-The developer-facing environment provides the starting point for integrating Cobinar authentication into third-party applications.
-
 **Core objectives**
 
 - Shared identity across Cobinar applications.
@@ -133,8 +136,6 @@ The developer-facing environment provides the starting point for integrating Cob
 - Consistent sign-in experiences across supported platforms.
 
 **Package:** [@cobinar/auth](https://www.npmjs.com/package/@cobinar/auth)
-
-**Authentication platform:** [authentication.cobinar.com](https://authentication.cobinar.com)
 
 ---
 
@@ -169,8 +170,6 @@ Unlike a conventional browser built around a separate web application shell, Gil
 - Integrating Cobinar Auth natively.
 - Improving the overall browser experience and consistency with the Cobinar ecosystem.
 
-**Project identity**
-
 | Property | Value |
 |---|---|
 | Original name | Gilmalesh |
@@ -190,8 +189,6 @@ Unlike a conventional browser built around a separate web application shell, Gil
 Cobinar Mail is a full-stack email platform built around Firebase and Cloudflare infrastructure.
 
 The platform combines a developer-facing email API, a webmail interface, application registration, outbound delivery, inbound email processing, and mailbox management.
-
-The architecture separates the user-facing applications, developer portal, and backend processing into independent services.
 
 #### Infrastructure Architecture
 
@@ -257,8 +254,6 @@ For browser applications, the Worker checks the request's `Origin` against the r
 Backend integrations use `X-App-Domain` to identify the registered application domain.
 
 #### Inbound Email Processing
-
-Inbound messages follow a separate delivery pipeline.
 
 ```text
 Incoming Email
@@ -333,8 +328,6 @@ https://api.mail.cobinar.com/v1
 X-Client-ID: cob_...
 ```
 
-Browser applications use their automatically supplied `Origin` header.
-
 Backend applications additionally provide:
 
 ```http
@@ -361,8 +354,6 @@ These endpoints require Firebase ID token verification.
 
 #### Firestore Data Model
 
-The platform uses Firestore to manage identities, applications, delivery records, authentication codes, and mailbox data.
-
 ```text
 /users/{uid}
     Google profile and last login
@@ -388,8 +379,6 @@ The platform uses Firestore to manage identities, applications, delivery records
 
 #### Deployment Architecture
 
-The project is divided into independently deployable components.
-
 ```text
 cobinar-mail/
 │
@@ -410,13 +399,7 @@ cobinar-mail/
 └── README.md
 ```
 
-Firebase handles the data infrastructure and authentication configuration, while Cloudflare Pages and Workers host the application interfaces and backend API.
-
-The Worker also uses server-side service credentials for Firebase operations, with configuration managed through Cloudflare Worker secrets.
-
 #### Development Roadmap
-
-Planned improvements include:
 
 - Automated TXT-record domain verification.
 - Cobinar's own authentication system replacing Google Sign-In.
@@ -429,9 +412,8 @@ Planned improvements include:
 
 ## Technical Interests & Areas of Focus
 
-My engineering interests extend across multiple areas of software development.
-
 ### Security & Identity
+
 - Application authentication architecture.
 - Cross-application identity systems.
 - Native authentication integrations.
@@ -440,6 +422,7 @@ My engineering interests extend across multiple areas of software development.
 - API access control and request validation.
 
 ### Infrastructure & Backend Engineering
+
 - CDN and edge computing architecture.
 - Cloud infrastructure.
 - Distributed application services.
@@ -448,6 +431,7 @@ My engineering interests extend across multiple areas of software development.
 - API design and integration.
 
 ### Systems & Desktop Software
+
 - Native C++ application development.
 - Chromium Embedded Framework.
 - Browser architecture.
@@ -455,6 +439,7 @@ My engineering interests extend across multiple areas of software development.
 - Native authentication integration.
 
 ### Frontend & UX Architecture
+
 - Minimalist interface design.
 - Application structure and navigation.
 - Developer experience.
@@ -463,6 +448,7 @@ My engineering interests extend across multiple areas of software development.
 - Interaction architecture.
 
 ### Data & Technology
+
 - Data analysis.
 - Database architecture.
 - Application data modeling.
@@ -472,8 +458,6 @@ My engineering interests extend across multiple areas of software development.
 ---
 
 ## Technologies & Languages
-
-The following represents the languages and technologies associated with my development interests and projects.
 
 ### Programming Languages
 
@@ -499,21 +483,25 @@ The following represents the languages and technologies associated with my devel
 My current development priorities are centered around expanding the Cobinar ecosystem and improving integration between its applications.
 
 **Cobinar Infrastructure**
+
 - Expanding the developer-facing infrastructure experience.
 - Improving command-line deployment workflows through Dalus.
 - Building more cohesive infrastructure integrations.
 
 **Cobinar Identity**
+
 - Expanding Cobinar's native mobile authentication capabilities.
 - Implementing the Android AccountManager authenticator bridge.
 - Advancing the web authentication platform and developer integration experience.
 
 **Native Systems**
+
 - Continuing Gilmalesh browser development.
 - Restyling developer tools.
 - Integrating Cobinar Auth directly into the browser.
 
 **Cobinar Mail**
+
 - Domain verification.
 - Custom authentication integration.
 - Rich HTML email composition.
@@ -525,11 +513,9 @@ My current development priorities are centered around expanding the Cobinar ecos
 
 I prefer keeping profile statistics minimal and focusing on actual engineering work and repositories.
 
-<!-- Dynamic language statistics -->
 ![Most Used Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=mixcayou&layout=compact&hide_border=true&theme=transparent)
 
-<!-- Optional: Enable a contribution streak card only if it adds value. -->
-<!--
+<!-- Optional contribution streak card.
 ![GitHub Streak](https://streak-stats.demolab.com?user=mixcayou&hide_border=true&theme=transparent)
 -->
 
@@ -551,5 +537,6 @@ For professional inquiries, collaboration, and project-related discussions:
 
 ---
 
-*Building infrastructure, developing software, and designing systems that bring technology together.*
-
+<p align="center">
+  <sub>Building infrastructure, developing software, and designing systems that bring technology together.</sub>
+</p>
