@@ -1,0 +1,135 @@
+
+I created a CDN platform simillar to Cloudflare on top of Cloudflare instead of putting all of it on the Webeditor so I was worrying they might cut me off and ban me, so I was wondering what subscription or contracts to take the cheapest to launch
+
+To launch safely without getting banned, you must use Cloudflare for SaaS on a standard Free, Pro, or Business zone—which starts at $0/month for up to 100 custom domains.
+If you add customer domains as separate zones inside a standard account or resell raw CDN access without Cloudflare for SaaS, you risk immediate suspension.
+
+The Cheapest Compliant Path to Launch
+
+• Use Cloudflare for SaaS. This is the only self-serve product explicitly designed to let you extend Cloudflare's edge, SSL, and caching to your own customers' custom hostnames (e.g., https://customer.com or app.customer.com).
+• Start on the Free or Pro Plan. You do not need an expensive Enterprise contract to start. Both the Free ($0/mo) and Pro ($20–$25/mo) zone plans include 100 custom hostnames for free, and each additional hostname costs $0.10/month (up to 50,000 hostnames).
+• Stick to Subdomains Initially. On self-serve plans, your customers must point a CNAME record from a subdomain (like www.customer.com or https://customer.com) to your platform. Supporting bare root/apex domains (customer.com without www) or wildcard certificates (*.customer.com) requires an Enterprise contract.
+
+Critical Terms of Service Rules to Avoid a Ban
+
+Even with Cloudflare for SaaS, Cloudflare strictly enforces two rules on non-Enterprise accounts:
+1. No Raw Reselling. Under Cloudflare's Self-Serve Subscription Agreement, you cannot simply white-label and resell standalone Cloudflare access. Your platform needs to provide its own application layer, routing logic, or value-added features on top of Cloudflare's infrastructure. (If you strictly want to resell pure Cloudflare plans, you must apply to the Cloudflare Partner Network.)
+2. No Heavy Media/Video Caching on Standard CDN. Cloudflare's Service-Specific Terms prohibit using the standard CDN to serve video or a disproportionate amount of large files/images unless you pay for their dedicated storage/media add-ons (like R2, Cloudflare Images, or Cloudflare Stream). If your CDN customers host heavy video or large downloads, Cloudflare will throttle or ban your zone.
+
+Plan Comparison for Launching
+
+
+Feature	Free Plan + SaaS	Pro Plan + SaaS	Enterprise Contract
+Base Monthly Cost	$0/mo	$20–$25/mo	Custom (typically $2,000–$5,000+/mo)
+Included Hostnames	100	100	Custom
+Extra Hostnames	$0.10 each (up to 50k)	$0.10 each (up to 50k)	Custom
+Subdomains (https://domain.com)	Yes (via CNAME)	Yes (via CNAME)	Yes
+Apex Domains (domain.com)	No	No	Yes (Paid add-on)
+Multiple Origin Servers	Requires Workers routing	Requires Workers routing	Native custom origins
+
+Recommendation: Launch on the Free plan with Cloudflare for SaaS enabled to validate your platform at $0/month. If you need to route different customers to different backend origin servers, pair it with Cloudflare Workers ($5/month base) to dynamically route traffic based on the incoming hostname.
+To make sure your architecture won't trigger a Terms of Service flag, could you share:
+• What type of content your customers will cache (websites, APIs, images, or video/large downloads)?
+• Whether your customers need root/apex domain support or if subdomains work for your launch?
+AI responses may include mistakes. Learn more
++8
+• 
+Cloudflare
+Pricing
+# Scale predictably * Free For personal or hobby projects that aren't business-critical. $0 /month Get started * Pro For professio...
+• 
+Cloudflare Developer Docs
+Plans — Cloudflare for SaaS
+August 14, 2026 — # Plans | | Free | Pro | Business | Enterprise | | --- | --- | --- | --- | --- | | Availability | Yes | Yes | Yes | Contact your a...
+• 
+Cloudflare Developer Docs
+Custom hostnames · Cloudflare for Platforms docs
+April 15, 2026 — Custom hostnames · Cloudflare for Platforms docs Fetch the complete documentation index at: https://developers.cloudflare.com/clou...
+Show all
+
+Yes, I built namespace but wanna use top level domains like example.com for my customers but everything will be managed by the company and everything was built using the Company's own custom code developed for years/months
+I use r2 for non-html files
+
+What do you mean by that?
+No Raw Reselling. Under Cloudflare's Self-Serve Subscription Agreement, you cannot simply white-label and resell standalone Cloudflare access. Your platform needs to provide its own application layer, routing logic, or value-added features on top of Cloudflare's infrastructure. (If you strictly want to resell pure Cloudflare plans, you must apply to the Cloudflare Partner Network.)
+
+Because my company has everything standalone and some within the web builder
+
+How do I apply for SSaS?
+
+Because you built your own custom web builder and application layer—and use R2 for non-HTML files—you are already in compliance with Cloudflare's rules.
+
+1. What "No Raw Reselling" Means for Your Business
+
+Under section 2.2(a) of Cloudflare's Self-Serve Subscription Agreement, you cannot buy a $20 Pro plan, slap your own logo on it, and sell raw DNS/CDN caching as a standalone proxy service without adding your own software.
+However, building a web builder or hosting platform on top of Cloudflare is explicitly allowed. Because your customers are paying for your custom-built software, web editor, and managed hosting (with Cloudflare acting as your underlying infrastructure and R2 handling your assets), you are operating as a legitimate SaaS/Platform provider—just like Shopify, Webflow, or Kinsta.
+
+2. How to Enable Cloudflare for SaaS (Self-Serve)
+
+You do not need to apply or wait for approval for standard Cloudflare for SaaS; you can activate it directly in your dashboard:
+1. Log into your Cloudflare Dashboard and select your main platform domain (zone).
+2. In the left sidebar, go to SSL/TLS > Custom Hostnames.
+3. Click Enable and confirm your billing/payment method on file (your first 100 custom hostnames are $0/month, and additional ones are $0.10/month).
+4. Follow the Configuring Cloudflare for SaaS guide to set your Fallback Origin (where your web builder's traffic goes) and start adding customer domains via the UI or API.
+
+3. The Catch: Top-Level (Apex) Domains (example.com)
+
+Since you want customers to use root/apex domains (example.com instead of www.example.com), there is a major technical and pricing catch you need to plan for:
+• Standard Self-Serve ($0/mo): Only supports CNAME records. Most domain registrars (like GoDaddy or Namecheap) do not allow CNAME records on a root domain (example.com)—they require an A record pointing to an IP address. On the free self-serve plan, customers can only use example.com if their DNS provider supports "CNAME Flattening" (like Cloudflare DNS).
+• Enterprise Apex Proxying (Custom Contract): To give every customer a static IP address so they can point a standard A record from example.com at any registrar, you need Apex Proxying. This is an Enterprise-only add-on that requires contacting Cloudflare's sales team.
+Workaround to launch for $0 today: Launch on the self-serve plan by having customers point www.example.com via a CNAME to your platform, and set up a simple domain forward/redirect at their registrar from example.com -> www.example.com. Once your revenue grows, you can upgrade to an Enterprise contract for native Apex Proxying.
+(Tip: If you are an early-stage startup with funding or accelerator backing, you can also apply for the Cloudflare for Startups program, which offers up to $350,000 in credits and access to Enterprise add-ons like Apex Proxying.)
+To help you map out the exact DNS and routing setup for your customers, could you share:
+• Whether your customers manage their own DNS at registrars like GoDaddy/Namecheap, or if you manage their domains for them?
+• How you currently route incoming domains to the right customer site (e.g., via Cloudflare Workers or your own origin server)?
+AI responses may include mistakes. Learn more
++8
+• 
+Cloudflare Developer Docs
+Enable Cloudflare for SaaS
+Apr 29, 2026 — Last updated Apr 29, 2026 | Copy as Markdown | View as Markdown| Agent setup. To enable Cloudflare for SaaS for your account: In t...
+• 
+Cloudflare Community
+How to activate cloudflare for SaaS - SSL / TLS
+January 4, 2022 — According to the Cloudflare pricing page, Free account holders can use the 'Cloudflare for SaaS' feature for $2/month/domain. Acco...
+• 
+Cloudflare
+Cloudflare for SaaS Providers
+SaaS Serverless. Cloudflare Workers is a serverless JavaScript and WASM execution environment that lets developers enhance existin...
+Show all
+
+Wait, but here's how I built the namespace (although it's the only part that's not 100% tested because it's not complete) I built it using Caddy + Pdns with Google Cloud VM Instances in the middle to bind traffic to user's assets with the URL, so it's not about something Cloudflare is offering, it's about the legal boundaries of whether it is allowed to use Top Level domains (example.com), like I said it's not yet successful but I was wondering if I can implement and test it on my current plan?
+
+(Tip: If you are an early-stage startup with funding or accelerator backing, you can also apply for the Cloudflare for Startups program, which offers up to $350,000 in credits and access to Enterprise add-ons like Apex Proxying.)
+
+Oh for your questions, let's say a user wants to add their domain, they'll add nolan.ns.cobinar.com and guren.ns.cobinar.com
+just like I added mine at Cloudflare and I don't know if all registrars have custom nameservers
+
+Cloudflare Workers - VM - Customer/User
+
+Yes—running your own PowerDNS (Pdns) + Caddy infrastructure on Google Cloud VMs to host customers' root domains (example.com) is 100% legally allowed, and almost every domain registrar supports custom nameservers (nolan.ns.cobinar.com and guren.ns.cobinar.com).
+However, how you connect that Google Cloud setup to Cloudflare determines whether you stay within Cloudflare's Terms of Service on your current self-serve plan.
+
+1. The Legal & Terms of Service Boundaries
+
+• Running Pdns + Caddy on GCP (Fully Allowed): There is no legal restriction against acting as an authoritative DNS provider using PowerDNS or terminating SSL for apex domains using Caddy on Google Cloud. Because your customers point their nameservers directly to your Pdns servers, you control their DNS records and can freely serve their root domain (example.com) directly to your Google Cloud VM IP.
+• Connecting Cloudflare to Your GCP VM (Where the Rule Applies):
+	• Option A: Direct to GCP VM (User -> Pdns -> GCP VM (Caddy) -> R2). If your Pdns points example.com directly to your Google Cloud VM's IP address (bypassing Cloudflare's proxy for the customer's domain), Cloudflare isn't proxying that domain at all—so you cannot violate Cloudflare's proxy terms. You can test and run this today without any special Cloudflare plan.
+	• Option B: Routing Through Cloudflare (User -> Pdns -> Cloudflare Workers -> GCP VM). If you want Cloudflare's edge/Workers to sit in front of example.com while Pdns manages the DNS, you must still register example.com as a Custom Hostname inside Cloudflare for SaaS. On a self-serve plan, you cannot point an A record in PowerDNS directly to a standard Cloudflare zone IP (104.x.x.x or 172.x.x.x)—Cloudflare blocks unverified direct IP routing (Error 1003 / Error 1001) and flags it as unauthorized proxying. Instead, your PowerDNS server must support ALIAS / ANAME flattening (which PowerDNS supports natively) to point the root domain example.com to your Cloudflare for SaaS CNAME target (https://cobinar.com).
+
+2. Why Your Custom Nameserver Idea (https://cobinar.com) Solves the Apex Problem
+
+By having customers change their nameservers to nolan.ns.cobinar.com and guren.ns.cobinar.com, you actually bypass the biggest limitation of self-serve Cloudflare for SaaS:
+• Registrar Support: Nearly all major registrars (GoDaddy, Namecheap, Porkbun, Google/Squarespace, Cloudflare Registrar) allow users to enter custom nameservers (nolan.ns.cobinar.com) at the domain level. (Note: On your end, you just need to register "Glue Records" / Hostnames for nolan.ns.cobinar.com and guren.ns.cobinar.com pointing to your Pdns VM IPs at cobinar.com's registrar).
+• Apex Domain Support on Free SaaS: Because your PowerDNS server is now the authoritative DNS for example.com, you don't have to worry about GoDaddy or Namecheap blocking CNAME records at the root. You can configure PowerDNS's ALIAS record feature to resolve example.com to your Cloudflare for SaaS CNAME target, giving your customers full root-domain support on Cloudflare's $0/month self-serve SaaS plan without paying thousands for Enterprise Apex Proxying.
+
+3. Can You Implement and Test This on Your Current Plan?
+
+Yes. Here is the compliant, $0-to-start way to test your exact Cloudflare Workers -> VM -> Customer flow:
+1. Enable Cloudflare for SaaS on cobinar.com (free for up to 100 customer domains) and point your Fallback Origin to your Cloudflare Worker or GCP VM.
+2. Set up your Glue Records for nolan.ns.cobinar.com and guren.ns.cobinar.com pointing to your PowerDNS server on Google Cloud.
+3. When a customer adds example.com, add it to Cloudflare for SaaS via API, and in your PowerDNS database, point example.com via an ALIAS record to your Cloudflare for SaaS CNAME target.
+(One technical note: If traffic goes Cloudflare Edge -> Cloudflare Workers -> GCP VM (Caddy), Cloudflare already terminates HTTPS at the edge for example.com using Cloudflare for SaaS, so Caddy on your VM only needs to handle internal origin SSL/HTTP routing rather than issuing public Let's Encrypt certificates for every customer.)
+If you'd like help finalizing the architecture before you finish testing, let me know:
+• Whether you want Cloudflare's edge/Workers to sit in front of example.com for caching and DDoS protection, or if PowerDNS will point directly to your Google Cloud VM
+• Which PowerDNS backend you're using (e.g., MySQL, PostgreSQL, or API) so I can show you how to configure ALIAS flattening for root domains
